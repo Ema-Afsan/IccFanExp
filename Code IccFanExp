@@ -1,0 +1,2817 @@
+<?php
+include "connect.php";
+?>
+<?php
+// database details
+$host = "localhost";
+$username = "root";
+$password = "";
+$dbname = "iccfanexp";
+
+// creating a connection
+$con = mysqli_connect($host, $username, $password, $dbname);
+
+// to ensure that the connection is made
+if (!$con)
+{
+ die("Connection failed!" . mysqli_connect_error());
+}
+//else{
+ //echo "Connected successfully"."<br>";
+//}
+
+if(isset($_POST['submit']))
+{
+    $title = $_POST['title'];
+    $username = $_POST['username'];
+    $content = $_POST['content'];
+}
+$sql = "INSERT INTO community_forum (postTitle, author, content) VALUES ('$title', '$username', '$content')";
+$query = mysqli_query($con,$sql);
+
+$rs = mysqli_query($con, $sql);
+if($rs)
+{
+    echo "Post added!"."<br>";
+}
+
+// close connection
+mysqli_close($con);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Community Forum - ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+                background: url('background.jpg') no-repeat center center fixed;
+                background-size: cover;
+                -webkit-backdrop-filter: blur(5px); /* Safari */
+                backdrop-filter: blur(3px);
+            }
+            header {
+                background-color: #004953;
+                color: #fff;
+                text-align: center;
+                padding: 20px 0;
+            }
+            nav {
+                background-color: #7ebdb4;
+                text-align: center;
+                padding: 10px 0;
+            }
+            nav a {
+                text-decoration: none;
+                padding: 10px 20px;
+                color: #fff;
+                font-weight: bold;
+                text-transform: uppercase;
+            }
+            nav a:hover {
+                background-color: #005e63;
+            }
+            section {
+                padding: 50px;
+            }
+            section h2 {
+                color: #004953;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+            .forum-post {
+                background-color: rgba(255, 255, 255, 0.7);
+                border: 1px solid #ddd;
+                padding: 20px;
+                margin-bottom: 20px;
+                border-radius: 5px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .forum-post h3 {
+                color: #004953;
+                margin-bottom: 10px;
+            }
+            .forum-post p {
+                color: #666;
+                margin-bottom: 5px;
+            }
+            .post-form {
+                background-color: rgba(255, 255, 255, 0.7);
+                border: 1px solid #ddd;
+                padding: 20px;
+                margin-bottom: 20px;
+                border-radius: 5px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .post-form input[type="text"], .post-form textarea {
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 10px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+            }
+            .post-form input[type="submit"] {
+                width: 100%;
+                padding: 10px;
+                background-color: #004953;
+                color: #fff;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+            footer {
+                background-color: #004953;
+                color: #fff;
+                text-align: center;
+                padding: 10px 0;
+                position: fixed;
+                bottom: 0;
+                width: 100%;
+            }
+        </style>
+    </head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerSearch.php">Player Information</a>
+        <a href="teamSearch.php">Team Information</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <h2 style="color: #fff; margin-bottom: 20px; text-align: center;">Community Forum - ICC Men's Cricket World Cup 2023</h2>
+        <div class="forum-post">
+            <h3 style="color: #004953;">Target Next World Cup</h3>
+            <p style="color: #005e63; font-weight: bold;">Posted by: Fapon</p>
+            <p style="color: #666;">Date: 2023-10-01</p>
+            <p>Amader player ra ekhono shikhtese, shomoy den</p>
+        </div>
+        <div class="forum-post">
+            <h3 style="color: #004953;">Showroom Al Hasan er resignation chai</h3>
+            <p style="color: #005e63; font-weight: bold;">Posted by: Dot_Master420</p>
+            <p style="color: #666;">Date: 2023-10-05</p>
+            <p>Amader priyo dot master Hamim Iqbal ke dol theke baad daoar jonno amra Showroom bhai er immediate podotyag chai!</p>
+        </div>
+
+        <div class="post-form">
+            <h3 style="color: #004953;">Post Your Thoughts</h3>
+            <form action="community.php" method="post">
+                <input type="text" name="title" id="title" placeholder="Discussion Title" required>
+                <input type="text" name="username" id="username" placeholder="Your Username" required>
+                <textarea type="text" name="content" id="content" placeholder="Your Thoughts" rows="8" required></textarea>
+                <input type="submit" name="submit" value="submit">
+            </form>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<?php
+$con=mysqli_connect('localhost','root','','iccfanexp');
+if(!$con){
+    die(mysqli_error("Error"+$con));
+}
+?>
+<?php
+include "connect.php";
+?>
+<?php
+session_start();
+
+if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
+    header("location: login.php");
+    exit;
+}
+
+?>
+<?php
+$username=''. $_SESSION['username'] .'';
+if(isset($_POST['submit']))
+{
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+    $message = $_POST['message'];
+}
+$sql = "INSERT INTO contact_form (username, Name, email, message) VALUES ('$username', '$name', '$email', '$message')";
+$query = mysqli_query($con,$sql);
+
+$rs = mysqli_query($con, $sql);
+if($rs)
+{
+    echo "Successfully posted! Thank You"."<br>";
+}
+
+// close connection
+mysqli_close($con);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            backdrop-filter: blur(3px);
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+        }
+        .contact-form {
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 1px solid #ddd;
+            padding: 40px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .contact-form h2 {
+            color: #004953;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .contact-form textarea {
+            height: 150px;
+        }
+        .contact-form input[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background-color: #004953;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .contact-form input[type="submit"]:hover {
+            background-color: #005e63;
+        }
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerSearch.php">Player Information</a>
+        <a href="teamSearch.php">Team Information</a>
+        <a href="communityforum.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <div class="contact-form">
+            <h2>Contact Us - ICC Men's Cricket World Cup 2023 Fan Experience Application</h2>
+            <form action="contact.php" method="post">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" rows="8" required></textarea>
+                <input type="submit" name="submit" value="Submit">
+            </form>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 400px;
+        }
+        section::before {
+            content: "";
+            background: url('background.jpg') no-repeat center center/cover;
+            filter: blur(5px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .home-content {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid #ddd;
+            padding: 40px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+        .home-content h2 {
+            color: #004953;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .home-content p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerSearch.php">Player Information</a>
+        <a href="teamSearch.php">Team Information</a>
+        <a href="login.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="login.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <div class="home-content">
+            <h2>Welcome to the ICC Men's Cricket World Cup 2023 Fan Experience Application</h2>
+            <p>Stay up to date with all the latest news, scores, and updates from the exciting matches happening in the ICC Men's Cricket World Cup 2023.</p>
+            <p>Engage with the cricket community and explore detailed player and team statistics.</p>
+            <p>Get ready for an immersive cricket experience like never before!</p>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Updates - ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            min-height: 400px;
+        }
+        section::before {
+            content: "";
+            background: url('background.jpg') no-repeat center center/cover;
+            filter: blur(5px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        h2 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .live-update {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            width: 70%;
+            max-width: 400px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .live-update h3 {
+            color: #004953;
+            margin-bottom: 10px;
+        }
+        .live-update p {
+            color: #666;
+            line-height: 1.6;
+        }
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="playerSearch.php">Player Information</a>
+        <a href="teamSearch.php">Team Information</a>
+        <a href="login.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="login.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <h2>Live Updates - ICC Men's Cricket World Cup 2023</h2>
+        <div class="live-update">
+            <h3>Match 1: Australia vs India</h3>
+            <p>Current Score: Australia - 150/3 in 20 overs</p>
+            <p>Last Wicket: Steve Smith - Bowled by Md. Shami</p>
+        </div>
+        <div class="live-update">
+            <h3>Match 2: Bangladesh vs Pakistan</h3>
+            <p>Current Score: Bangladesh- 100/5 in 35 overs</p>
+            <p>Last Wicket: Liton Das - Run out</p>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px); /* For Safari */
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+            text-align: center;
+            color: #fff;
+        }
+        section h3 {
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 1px solid #ddd;
+            padding: 40px;
+            margin: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+        }
+        .form-container h2 {
+            color: #004953;
+            margin-bottom: 20px;
+        }
+        .form-container label {
+            color: #004953;
+        }
+        .form-container input[type="text"],
+        .form-container input[type="email"],
+        .form-container input[type="password"],
+        .form-container select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .form-container button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background-color: #004953;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .form-container button[type="submit"]:hover {
+            background-color: #005e63;
+        }
+        section p {
+            color: #fff;
+            line-height: 1.6;
+        }
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerSearch.php">Player Information</a>
+        <a href="teamSearch.php">Team Information</a>
+        <a href="login.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="login.html">Contact Us</a>
+    </nav>
+    <section>
+        <h3>Welcome to the ICC Men's Cricket World Cup 2023 Fan Experience Application</h3>
+        <div class="login-container">
+        
+            <div class="form-container">
+                <h2>Don't Have an Account? Sign Up</h2>
+                <form action="signup_process.php" method="post">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required><br><br>
+    
+                    <label for="email">Email:</label>
+                    <input type="text" id="email" name="email" required><br><br>
+    
+                    <label for="new-username">Username:</label>
+                    <input type="text" id="new-username" name="new-username" required><br><br>
+    
+                    <label for="new-password">Password:</label>
+                    <input type="password" id="new-password" name="new-password" required><br><br>
+    
+                    <button type="submit" id="submit" value="submit" name="submit">Sign Up Now</button>
+                </form>
+            </div>
+    
+            <div class="form-container">
+                <h2>Already have an Account? Login</h2>
+                <form action="login_process.php" method="post">
+                    <div>
+                        <select name="usertype">
+                        <option value="" selected>User Type</option>
+                        <option value="admin">Admin</option>
+                        <option value="user">User</option>
+                   </select></div>
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required><br><br>
+    
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required><br><br>
+    
+                    <button type="submit" id="submit" value="submit" name="submit">Login</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<?php
+include "connect.php";
+?>
+<?php
+if(isset($_POST['submit']))
+{
+    $usertype = $_POST['usertype'];
+    $username = $_POST['username'];
+    $upassword = $_POST['password'];
+}
+$usertype=strtolower($usertype);
+if($usertype=='admin'){
+    $sql = " select * from admin where Username='$username' and password='$upassword' ";
+}
+elseif($usertype=='user'){
+    $sql = " select * from user where Username='$username' and password='$upassword' ";
+}
+$query = mysqli_query($con,$sql);
+
+	$row = mysqli_num_rows($query);
+		if($row == 1){
+            session_start();
+            $_SESSION['loggedin']=true;
+			$_SESSION['username'] = $username;
+			//header('location:adminmainpage.php');
+            if($usertype=='admin'){
+                header('location:adminpage.php');
+            }
+            elseif($usertype=='user'){
+                header('location:userpage.php');
+            }
+		}else{
+			echo "login failed";
+		}
+
+// close connection
+mysqli_close($con);
+?>
+
+<?php
+include "connect.php"
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Information - ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: flex-start;
+            position: relative;
+            min-height: 400px;
+        }
+        section::before {
+            content: "";
+            background: url('background.jpg') no-repeat center center/cover;
+            filter: blur(5px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        section h2 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            width: 100%;
+            text-align: center;
+        }
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+        .search-bar form {
+            display: flex;
+            width: 100%; 
+            justify-content: center; 
+        }
+        .search-bar input[type="text"],
+
+        .search-bar select {
+            flex: 1; 
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .search-bar input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #004953;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .custom-button {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .custom-button a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #004953;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .custom-button a:hover {
+            background-color: #005b96; 
+        }
+        .player-card {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            width: 40%;
+            max-width: 300px;
+            flex: 1 0 auto;
+        }
+        .player-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .player-card h3 {
+            color: #004953;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .player-card p {
+            color: #666;
+            margin: 5px 0;
+            text-align: center;
+        }
+        
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerSearch.php">Player Information</a>
+        <a href="teamSearch.php">Team Information</a>
+        <a href="login.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="login.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <h2>Player Information - ICC Men's Cricket World Cup 2023</h2>
+        <div class="search-bar">
+            <form action="playerSrchResult.php" method="post">
+                <div>
+                    <select name="player">
+                        <option value="">Search Player</option>
+                        <?php
+                        $sql= "SELECT DISTINCT PlayerName FROM players ORDER BY PlayerName ASC";
+                        $rs=mysqli_query($con,$sql);
+                        foreach($rs as $row){
+                            echo '<option>' . $row['PlayerName'] . '</option>';
+                        }
+                        ?>
+                    </select>
+                </div>
+                <input type="submit" name="submit" value="Search">
+            </form>
+        </div>
+        <div class="player-card">
+            <div class="custom-button">
+                <h3><a href="shakib.html">Shakib Al Hasan</a></h3>
+            </div>
+            <p>Team: Bangladesh</p>
+            <p>Role: All-rounder</p>
+            <p>Batting Average: 45.25</p>
+            <p>Bowling Economy: 4.50</p>
+        </div>
+        <div class="player-card">
+            <div class="custom-button">
+                <h3><a href="virat.html">Virat Kohli</a></h3>
+            </div>
+            <p>Team: India</p>
+            <p>Role: Batsman</p>
+            <p>Batting Average: 80.75</p>
+            <p>Bowling Economy: 0.00</p>
+        </div>
+        <div class="player-card">
+            <div class="custom-button">
+                <h3><a href="williamson.html">Kane Williamson</a></h3>
+            </div>
+            <p>Team: New Zealand</p>
+            <p>Role: Batsman</p>
+            <p>Batting Average: 70.00</p>
+            <p>Bowling Economy: 0</p>
+        </div>
+        <div class="player-card">
+            <div class="custom-button">
+                <h3><a href="afridi.html">Shaheen Afridi</a></h3>
+            </div>
+            <p>Team: Pakistan</p>
+            <p>Role: Bowler</p>
+            <p>Batting Average: 12.00</p>
+            <p>Bowling Economy: 3.55</p>
+        </div>
+    
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<?php
+include "connect.php"
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Information - ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: flex-start;
+            position: relative;
+            min-height: 400px;
+        }
+        section::before {
+            content: "";
+            background: url('background.jpg') no-repeat center center/cover;
+            filter: blur(5px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        section h2 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            width: 100%;
+            text-align: center;
+        }
+        .search-bar {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+        .search-bar form {
+            display: flex;
+            width: 60%;
+        }
+        .search-bar input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+        }
+        .search-bar select{
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+        }
+        .search-bar input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #004953;
+            color: #fff;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+        .custom-button {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .custom-button a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #004953;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .custom-button a:hover {
+            background-color: #005b96; 
+        }
+        .player-card {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            width: 40%;
+            max-width: 300px;
+            flex: 1 0 auto;
+        }
+        .player-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .player-card h3 {
+            color: #004953;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .player-card p {
+            color: #666;
+            margin: 5px 0;
+            text-align: center;
+        }
+        
+        
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Apply general styles to the table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Style for table headers (th) */
+th {
+  background-color: #004953;
+  color: #fff;
+  font-weight: bold;
+  padding: 10px;
+  text-align: left;
+}
+
+/* Style for even rows (tbody > tr:nth-child(even)) */
+tbody > tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+/* Style for odd rows (tbody > tr:nth-child(odd)) */
+tbody > tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+/* Style for table cells (td) */
+td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Hover effect for table rows */
+tbody > tr:hover {
+  background-color: #c4e4e2;
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerinfo.html">Player Information</a>
+        <a href="teaminfo.html">Team Information</a>
+        <a href="communityforum.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <h2>Player Information - ICC Men's Cricket World Cup 2023</h2>
+        <div class="search-bar">
+        <table class="table">
+        <?php
+        if(isset($_POST['submit'])){
+            $player=$_POST['player'];
+
+            $sql= "SELECT * FROM players p where p.playerName= '$player'";
+            $rs=mysqli_query($con,$sql);
+            if($rs){
+                if(mysqli_num_rows($rs)>0){
+                    echo "<thead>
+                    <tr>
+                    <th>Player Name</th>
+                    <th>Team Name</th>
+                    <th>Role</th>
+                    <th>Batting Average</th>
+                    <th>Bowling Economy</th>
+                    </tr>
+                    </thead>";
+                    //$row=mysqli_fetch_assoc($rs);
+                    foreach($rs as $row){
+                        echo "<tbody>
+                        <tr>
+                        <td>".$row["PlayerName"]."</td>
+                        <td>".$row["TeamName"]."</td>
+                        <td>".$row["Role"]."</td>
+                        <td>".$row["BattingAverage"]."</td>
+                        <td>".$row["BowlingEconomy"]."</td>
+                        </tr>
+                        </tbody>";
+                    }
+                    
+                }
+                else{
+                    echo "<h1>No Player Found</h1>";
+                }
+            }
+        }
+        ?>    
+        
+    </table>
+        </div>      
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 1px solid #ddd;
+            padding: 40px;
+            margin: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+        }
+        .form-container h2 {
+            color: #004953;
+            margin-bottom: 20px;
+        }
+        .form-container label {
+            color: #004953;
+        }
+        .form-container input[type="text"],
+        .form-container input[type="email"],
+        .form-container input[type="password"],
+        .form-container select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .form-container button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background-color: #004953;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .form-container button[type="submit"]:hover {
+            background-color: #005e63;
+        }
+        section p {
+            color: #fff;
+            line-height: 1.6;
+        }
+        section {
+            padding: 50px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 400px;
+        }
+        section::before {
+            content: "";
+            background: url('background.jpg') no-repeat center center/cover;
+            filter: blur(5px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .home-content {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid #ddd;
+            padding: 40px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+        .home-content h2 {
+            color: #004953;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .home-content p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerSearch.php">Player Information</a>
+        <a href="teamSearch.php">Team Information</a>
+        <a href="communityforum.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <div class="home-content">
+            <h2>Welcome to the ICC Men's Cricket World Cup 2023 Fan Experience Application</h2>
+        </div>
+        <div class="login-container">
+        
+            <div class="form-container">
+                <h2>Do You Want to Add a New Player?</h2>
+                <form action="playerUpdate.php" method="post">
+                    <label for="player">Player Name:</label>
+                    <input type="text" id="player" name="player" required><br><br>
+    
+                    <label for="team">Team Name:</label>
+                    <input type="text" id="team" name="team" required><br><br>
+    
+                    <label for="teamID">Team ID:</label>
+                    <input type="text" id="teamID" name="teamID" required><br><br>
+    
+                    <label for="role">Role:</label>
+                    <input type="text" id="role" name="role" required><br><br>
+
+                    <label for="battingAvg">Batting Average:</label>
+                    <input type="text" id="battingAvg" name="avg" ><br><br>
+
+                    <label for="bowlingEconomy">Bowling Economy:</label>
+                    <input type="text" id="bowlingEconomy" name="economy" ><br><br>
+    
+                    <button type="submit" id="submit" value="submit" name="submit">Add Player</button>
+                </form>
+            </div>
+
+            <div class="form-container" style="float:right;">
+                <h2>Do You Want to Delete a Player?</h2>
+                <form action="playerUpdate.php" method="post">
+                    
+                    <label for="playerID">Player ID:</label>
+                    <input type="text" id="playerID" name="playerID" required><br><br>
+    
+                    <button type="submit" id="submit" value="submit" name="delsubmit">Delete Player</button>
+                </form>
+            </div>
+
+            <div class="form-container">
+                <h2>Do You Want to Update a Player's Information?</h2>
+                <form action="playerUpdate.php" method="post">
+                  
+                    <label for="playerID">Player ID:</label>
+                    <input type="text" id="playerID" name="playerID" required><br><br>
+
+                    <label for="battingAvg">New Batting Average:</label>
+                    <input type="text" id="battingAvg" name="navg" ><br><br>
+
+                    <label for="bowlingEconomy">New Bowling Economy:</label>
+                    <input type="text" id="bowlingEconomy" name="neconomy" ><br><br>
+    
+                    <button type="submit" id="submit" value="submit" name="upsubmit">Update Player</button>
+                </form>
+            </div>
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<?php
+include "connect.php";
+?>
+<?php
+if(isset($_POST['submit']))
+{
+    $player = $_POST['player'];
+    $team = $_POST['team'];
+    $teamID = $_POST['teamID'];
+    $role = $_POST['role'];
+    $avg = $_POST['avg'];
+    $economy = $_POST['economy'];
+    
+// using sql to create a data entry query
+$sql = "INSERT INTO players (PlayerName, TeamID, TeamName, Role, BattingAverage, BowlingEconomy) VALUES ('$player', '$teamID', '$team', '$role', '$avg', '$economy')";
+// send query to the database to add values and confirm if successful
+$rs = mysqli_query($con, $sql);
+if($rs)
+{
+    echo "Entries added!"."<br>";
+}
+else{
+   echo "Something went wrong!!!";
+}
+
+// close connection
+mysqli_close($con);
+}
+
+if(isset($_POST['delsubmit']))
+{
+    $playerID = $_POST['playerID'];
+    
+// using sql to create a data entry query
+$sql = "delete from players where PlayerID = '$playerID'";
+// send query to the database to add values and confirm if successful
+$rs = mysqli_query($con, $sql);
+if($rs)
+{
+    echo " Deleted Successfully!"."<br>";
+}
+else{
+   echo "Something went wrong!!!";
+}
+
+// close connection
+mysqli_close($con);
+}
+
+if(isset($_POST['upsubmit']))
+{
+    $playerID = $_POST['playerID'];
+    $navg = $_POST['navg'];
+    $neconomy = $_POST['neconomy'];
+    
+// using sql to create a data entry query
+$sql = "update players 
+        SET 
+        BattingAverage = '$navg',
+        BowlingEconomy = '$neconomy'
+        where PlayerID= '$playerID'";
+// send query to the database to add values and confirm if successful
+$rs = mysqli_query($con, $sql);
+if($rs)
+{
+    echo " Updated Successfully!"."<br>";
+}
+else{
+   echo "Something went wrong!!!";
+}
+
+// close connection
+mysqli_close($con);
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+            text-align: center;
+        }
+        section h2 {
+            color: #004953;
+            margin-bottom: 20px;
+        }
+        section p {
+            color: #666;
+            line-height: 1.6;
+        }
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerinfo.html">Player Information</a>
+        <a href="teaminfo.html">Team Information</a>
+        <a href="communityforum.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <h2>Welcome to the ICC Men's Cricket World Cup 2023 Fan Experience Application</h2>
+        <div class="player-card">
+            <h3>Shakib Al Hasan</h3>
+            <p>Team: Bangladesh</p>
+            <p>Role: All rounder</p>
+            <p>Batting Average: 45.25</p>
+            <p>Bowling Economy: 4.50</p>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<?php
+include "connect.php";
+
+if(isset($_POST['submit']))
+{
+    $fname = $_POST['name'];
+    $email = $_POST['email'];
+    $username = $_POST['new-username'];
+    $upassword = $_POST['new-password'];
+}
+
+$sql = "INSERT INTO user (Name, Email, Username, password) VALUES ('$fname', '$email', '$username', '$upassword')";
+
+$rs = mysqli_query($con, $sql);
+if($rs)
+{
+    echo "YOUR ACCOUNT IS CREATED SUCCESSFULLY!"."<br>";
+}
+
+mysqli_close($con);
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics and Standings - ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        .background-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            filter: blur(3px);
+            z-index: -1;
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        section h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            text-align: center;
+            width: 100%;
+        }
+        .statistics {
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+        }
+        .statistics h3 {
+            color: #005e63;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .statistics ol {
+            padding-left: 20px;
+            color: #333;
+        }
+        .statistics ol li {
+            margin: 10px 0;
+        }
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-image"></div>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerSearch.php">Player Information</a>
+        <a href="teamSearch.php">Team Information</a>
+        <a href="login.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="login.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <div class="statistics">
+            <h3>Top Run Scorers</h3>
+            <ol>
+                <li> Quinton kock - South Africa - 545 runs</li>
+                <li> Virat Kohli - India - 442 runs</li>
+                <li> David Warner - Australia - 415 runs</li>
+            </ol>
+        </div>
+        <div class="statistics">
+            <h3>Top Wicket Takers</h3>
+            <ol>
+                <li> Shaheen Afridi - Pakistan - 16 wickets</li>
+                <li> Adam Zampa - Australia - 15 wickets</li>
+                <li> Jasprit Bumrah - India - 14 wickets</li>
+            </ol>
+        </div>
+        <div class="statistics">
+            <h3>Standings</h3>
+            <ol>
+                <li> India - 14 points</li>
+                <li> South Africa - 12 points</li>
+                <li> Australia - 10 points</li>
+                <li> New Zealand - 10 points</li>
+                <li> Afghanistan - 8 points</li>
+                <li> Pakistan- 6 points</li>
+                <li> Sri Lanka- 4 points</li>
+                <li> Bangladesh- 2 points</li>
+
+            </ol>
+        </div>
+
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<?php
+include "connect.php"
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Information - ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: flex-start;
+            position: relative;
+            min-height: 400px;
+        }
+        section::before {
+            content: "";
+            background: url('background.jpg') no-repeat center center/cover;
+            filter: blur(5px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        section h2 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            width: 100%;
+            text-align: center;
+        }
+        .team-card {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            width: 40%;
+            max-width: 300px;
+            flex: 1 0 auto;
+        }
+        .team-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .team-card a {
+            display: block;
+            text-align: center;
+            padding: 2px 6px;
+            background-color: #004953;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            text-decoration: none;
+        }
+        .team-card a:hover {
+            background-color: #005e63;
+        }
+        .team-card p {
+            color: #666;
+            margin: 5px 0;
+        }
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 80%;
+        }
+        .search-bar form {
+            display: flex;
+            width: 100%; 
+            justify-content: center; 
+        }
+        .search-bar input[type="text"],
+
+        .search-bar select {
+            flex: 1; 
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .search-bar input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #004953;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .custom-button {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .custom-button a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #004953;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .custom-button a:hover {
+            background-color: #005b96; 
+        }
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerSearch.php">Player Information</a>
+        <a href="login.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="login.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+
+        <h2>Team Information - ICC Men's Cricket World Cup 2023</h2>
+    
+        <div class="search-bar">
+            <form action="teamSrchResult.php" method="post">
+            <select name="team">
+                                <option value = "">Search Team</option>
+                                <?php
+                                $sql= "SELECT DISTINCT TeamName
+                                        From teams
+                                        ORDER BY TeamName ASC";
+                                $rs=mysqli_query($con,$sql);
+                                foreach($rs as $row){
+                                    echo '<option>' . $row['TeamName'] . '</option>';
+                                }
+                                ?>
+                            </select>
+                        </div>
+                <input type="submit" name= "submit" value="Search">
+            </form>
+        </div>
+        <h2>               </h2>
+        <div class="team-card">
+            <a href="bangladesh.html">
+                <h3>Bangladesh</h3>
+            </a>
+            <p>Captain: Shakib Al Hasan</p>
+            <p>Coach: Hathurusing</p>
+            <p>Total World Cup Wins: 0</p>
+            <p>Current Ranking: 8</p>
+        </div>
+        <div class="team-card">
+            <a href="india.html">
+                <h3>India</h3>
+            </a>
+            <p>Captain: Rohit Sharma</p>
+            <p>Coach: Rahul Dravid</p>
+            <p>Total World Cup Wins: 2</p>
+            <p>Current Ranking: 1</p>
+        </div>
+        <div class="team-card">
+            <a href="pakistan.html">
+                <h3>Pakistan</h3>
+            </a>
+            <p>Captain: Babar Azom</p>
+            <p>Coach: Shoeb Akhter</p>
+            <p>Total World Cup Wins: 3</p>
+            <p>Current Ranking: 5</p>
+        </div>
+        <div class="team-card">
+            <a href="southafrica.html">
+                <h3>South Africa</h3>
+            </a>
+            <p>Captain: Quinton Kock</p>
+            <p>Coach: Jack Callis</p>
+            <p>Total World Cup Wins: 0</p>
+            <p>Current Ranking: 3</p>
+        </div>
+        <div class="team-card">
+            <a href="australia.html">
+                <h3>Australia</h3>
+            </a>
+            <p>Captain: David Warner</p>
+            <p>Coach: Rickey Ponting</p>
+            <p>Total World Cup Wins: 5</p>
+            <p>Current Ranking: 2</p>
+        </div>
+        <div class="team-card">
+            <a href="newzealand.html">
+                <h3>Newzealand</h3>
+            </a>
+            <p>Captain: Kane Williamson</p>
+            <p>Coach: Daniel Vettory</p>
+            <p>Total World Cup Wins: 1</p>
+            <p>Current Ranking: 4</p>
+        </div>
+        <div class="team-card">
+            <a href="srilanka.html">
+                <h3>Sri Lanka</h3>
+            </a>
+            <p>Captain: Dasun Shanaka</p>
+            <p>Coach: Sangakara</p>
+            <p>Total World Cup Wins: 2</p>
+            <p>Current Ranking: 7</p>
+        </div>
+        <div class="team-card">
+            <a href="afghanistan.html">
+                <h3>Afghanistan</h3>
+            </a>
+            <p>Captain: Rashid Khan</p>
+            <p>Coach: Sachin Tendulkar</p>
+            <p>Total World Cup Wins: 0</p>
+            <p>Current Ranking: 6</p>
+        </div>
+
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<?php
+include "connect.php"
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Information - ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: flex-start;
+            position: relative;
+            min-height: 400px;
+        }
+        section::before {
+            content: "";
+            background: url('background.jpg') no-repeat center center/cover;
+            filter: blur(5px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        section h2 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            width: 100%;
+            text-align: center;
+        }
+        .search-bar {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+        .search-bar form {
+            display: flex;
+            width: 60%;
+        }
+        .search-bar input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+        }
+        .search-bar select{
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+        }
+        .search-bar input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #004953;
+            color: #fff;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+        .custom-button {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .custom-button a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #004953;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .custom-button a:hover {
+            background-color: #005b96; 
+        }
+        .player-card {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            width: 40%;
+            max-width: 300px;
+            flex: 1 0 auto;
+        }
+        .player-card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .player-card h3 {
+            color: #004953;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .player-card p {
+            color: #666;
+            margin: 5px 0;
+            text-align: center;
+        }
+        
+        
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Apply general styles to the table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Style for table headers (th) */
+th {
+  background-color: #004953;
+  color: #fff;
+  font-weight: bold;
+  padding: 10px;
+  text-align: left;
+}
+
+/* Style for even rows (tbody > tr:nth-child(even)) */
+tbody > tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+/* Style for odd rows (tbody > tr:nth-child(odd)) */
+tbody > tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+/* Style for table cells (td) */
+td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Hover effect for table rows */
+tbody > tr:hover {
+  background-color: #c4e4e2;
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerinfo.html">Player Information</a>
+        <a href="teaminfo.html">Team Information</a>
+        <a href="communityforum.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <h2>Player Information - ICC Men's Cricket World Cup 2023</h2>
+        <div class="search-bar">
+        <table class="table">
+        <?php
+        if(isset($_POST['submit'])){
+            $team=$_POST['team'];
+
+            $sql= "SELECT * FROM teams t where t.TeamName= '$team'";
+            $rs=mysqli_query($con,$sql);
+            if($rs){
+                if(mysqli_num_rows($rs)>0){
+                    echo "<thead>
+                    <tr>
+                    <th>Team Name</th>
+                    <th>Captain</th>
+                    <th>Coach</th>
+                    <th>Total World Cup Wins</th>
+                    <th>Current Ranking</th>
+                    </tr>
+                    </thead>";
+                    //$row=mysqli_fetch_assoc($rs);
+                    foreach($rs as $row){
+                        echo "<tbody>
+                        <tr>
+                        <td>".$row["TeamName"]."</td>
+                        <td>".$row["Captain"]."</td>
+                        <td>".$row["Coach"]."</td>
+                        <td>".$row["TotalWorldCupWins"]."</td>
+                        <td>".$row["CurrentRanking"]."</td>
+                        </tr>
+                        </tbody>";
+                    }
+                    
+                }
+                else{
+                    echo "<h1>No team Found</h1>";
+                }
+            }
+        }
+        ?>    
+        
+    </table>
+        </div>      
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<?php
+session_start();
+
+if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
+    header("location: login.php");
+    exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 400px;
+        }
+        section::before {
+            content: "";
+            background: url('background.jpg') no-repeat center center/cover;
+            filter: blur(5px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .home-content {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid #ddd;
+            padding: 40px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+        .home-content h2 {
+            color: #004953;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .home-content p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerSearch.html">Player Information</a>
+        <a href="teamSearch.html">Team Information</a>
+        <a href="communityforum.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <div class="home-content">
+            <h2>ICC Men's Cricket World Cup 2023 Fan Experience Application</h2>
+            <?php
+                echo"<h1>Welcome " . $_SESSION['username'] . "</font></h1>";
+            ?>
+            <nav>
+                <a href="communityforum.html">Community Forum</a>
+                <a href="contactus.html">Contact Us</a>
+            </nav>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 400px;
+        }
+        section::before {
+            content: "";
+            background: url('background.jpg') no-repeat center center/cover;
+            filter: blur(5px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .about-us-content {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid #ddd;
+            padding: 40px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+        .about-us-content h2 {
+            color: #004953;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .about-us-content p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerSearch.php">Player Information</a>
+        <a href="teamSearch.php">Team Information</a>
+        <a href="login.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="login.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <div class="about-us-content">
+            <h2>About Us - ICC Men's Cricket World Cup 2023 Fan Experience Application</h2>
+            <p>The ICC Men's Cricket World Cup 2023 Fan Experience Application is dedicated to providing cricket enthusiasts worldwide with a comprehensive platform to stay updated on the latest news, live match scores, player statistics, team information, and much more during the ICC Men's Cricket World Cup 2023.</p>
+            <p>Our mission is to enhance the fan experience by providing a user-friendly interface and interactive features that allow fans to actively engage with the tournament and connect with other cricket enthusiasts through our community forum.</p>
+            <p>With a focus on delivering real-time updates, comprehensive statistics, and engaging content, we strive to be the go-to destination for all cricket fans during the ICC Men's Cricket World Cup 2023.</p>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<?php
+session_start();
+
+if(!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true){
+    header("location: login.php");
+    exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 400px;
+        }
+        section::before {
+            content: "";
+            background: url('background.jpg') no-repeat center center/cover;
+            filter: blur(5px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .home-content {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid #ddd;
+            padding: 40px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+        .home-content h2 {
+            color: #004953;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .home-content p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerSearch.php">Player Information</a>
+        <a href="teamSearch.php">Team Information</a>
+        <a href="communityforum.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <div class="home-content">
+            <h2>ICC Men's Cricket World Cup 2023 Fan Experience Application</h2>
+            <?php
+                echo"<h1>Welcome " . $_SESSION['username'] . "</font></h1>";
+            ?>
+            <nav>
+                <a href="playerUpdate.html">Update Players</a>
+                <a href="teamUpdate.html">Update Teams</a>
+            </nav>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICC Men's Cricket World Cup 2023 Fan Experience Application</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+        header {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        nav {
+            background-color: #7ebdb4;
+            text-align: center;
+            padding: 10px 0;
+        }
+        nav a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            background-color: #005e63;
+        }
+        section {
+            padding: 50px;
+            text-align: center;
+        }
+        section h2 {
+            color: #004953;
+            margin-bottom: 20px;
+        }
+        section p {
+            color: #666;
+            line-height: 1.6;
+        }
+        footer {
+            background-color: #004953;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+        
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ICC Men's Cricket World Cup 2023 Fan Experience Application</h1>
+    </header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="liveupdates.html">Live Updates</a>
+        <a href="playerinfo.html">Player Information</a>
+        <a href="teaminfo.html">Team Information</a>
+        <a href="communityforum.html">Community Forum</a>
+        <a href="statistics.html">Statistics and Standings</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <section>
+        <h3>Welcome to the ICC Men's Cricket World Cup 2023 Fan Experience Application</h3>
+        <div class="team-card">
+            <h3>Bangladesh</h3>
+            <p>Captain: Shakib Al Hasan</p>
+            <p>Coach: Hathurusing</p>
+            <p>Total World Cup Wins: 0</p>
+            <p>Current Ranking: 8</p>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; CSE327 Summer 2023 - Group 7. All rights reserved.</p>
+    </footer>
+</body>
+</html>
